@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <title>Client Intake Form</title>
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #F3F4F6;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3730A3 0%, #5B21B6 100%);
+            color: white;
+            padding: 48px 40px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .form-content {
+            padding: 48px 40px;
+        }
+
+        .form-section {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #E5E7EB;
+            letter-spacing: -0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: -0.1px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            color: #111827;
+            background: white;
+            line-height: 1.5;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #9CA3AF;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #3730A3;
+            box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            background: #F9FAFB;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #F3F4F6;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: #111827;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: -0.1px;
+        }
+
+        .btn-primary {
+            background: #3730A3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #312E81;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(55, 48, 163, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        .install-prompt {
+            background: #FFFBEB;
+            border: 1.5px solid #F59E0B;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            color: #78350F;
+            font-weight: 500;
+        }
+
+        .install-prompt.show {
+            display: flex;
+        }
+
+        .install-prompt button {
+            min-width: auto;
+            padding: 8px 16px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .form-content {
+                padding: 32px 24px;
+            }
+
+            .header {
+                padding: 32px 24px 24px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-content {
+                padding: 24px 20px;
+            }
+
+            .header {
+                padding: 24px 20px 20px;
+            }
+        }
+
+        .success-message {
+            background: #ECFDF5;
+            border: 1.5px solid #059669;
+            color: #065F46;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #059669;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            font-weight: 600;
+        }
+
+        .auto-save-indicator.show {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .character-count {
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 6px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .signature-pad {
+            border: 1.5px solid #D1D5DB;
+            border-radius: 6px;
+            cursor: crosshair;
+            touch-action: none;
+            background: #FAFAFA;
+        }
+
+        .signature-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .signature-controls button {
+            flex: 1;
+            max-width: 140px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #D1D5DB;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #FAFAFA;
+            color: #111827;
+        }
+
+        .file-upload-area:hover {
+            border-color: #3730A3;
+            background: #F5F3FF;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #3730A3;
+            background: #EEF2FF;
+            border-style: solid;
+        }
+
+        .file-upload-area p {
+            color: #111827;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .file-upload-area p:last-child {
+            color: #6B7280;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .file-list {
+            margin-top: 16px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: #F9FAFB;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .file-item button {
+            min-width: auto;
+            padding: 6px 12px;
+            font-size: 13px;
+            background: #DC2626;
+        }
+
+        .file-item button:hover {
+            background: #B91C1C;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 540px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: #111827;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6B7280;
+            min-width: auto;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: #111827;
+        }
+
+        .saved-forms-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .saved-form-item {
+            padding: 16px;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .saved-form-item:hover {
+            border-color: #3730A3;
+            background: #F9FAFB;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .saved-form-item h4 {
+            color: #111827;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .saved-form-item p {
+            color: #6B7280;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: white;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 50px;
+            padding: 10px 14px;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s;
+        }
+
+        .dark-mode-toggle:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transform: translateY(-1px);
+        }
+
+        body.dark-mode {
+            background: #111827;
+        }
+
+        body.dark-mode .container {
+            background: #1F2937;
+            color: #F9FAFB;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #374151;
+            border-color: #4B5563;
+            color: #F9FAFB;
+        }
+
+        body.dark-mode input::placeholder,
+        body.dark-mode textarea::placeholder {
+            color: #9CA3AF;
+        }
+
+        body.dark-mode .section-title {
+            color: #F9FAFB;
+            border-bottom-color: #4B5563;
+        }
+
+        body.dark-mode label {
+            color: #F3F4F6;
+        }
+
+        body.dark-mode .file-upload-area {
+            background: #374151;
+            border-color: #6B7280;
+            color: #F9FAFB;
+        }
+
+        body.dark-mode .file-upload-area p {
+            color: #F9FAFB;
+        }
+
+        body.dark-mode .file-upload-area p:last-child {
+            color: #D1D5DB;
+        }
+
+        body.dark-mode .checkbox-item {
+            background: #374151;
+        }
+
+        body.dark-mode .checkbox-item:hover {
+            background: #4B5563;
+        }
+
+        body.dark-mode .signature-pad {
+            background: #374151;
+            border-color: #4B5563;
+        }
+
+        body.dark-mode .file-item {
+            background: #374151;
+            border-color: #4B5563;
+            color: #F9FAFB;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1F2937;
+            color: #F9FAFB;
+        }
+
+        body.dark-mode .saved-form-item {
+            background: #374151;
+            border-color: #4B5563;
+        }
+
+        body.dark-mode .saved-form-item:hover {
+            background: #4B5563;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: #374151;
+            border-color: #4B5563;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #111827;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .error-message {
+            color: #DC2626;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #DC2626;
+        }
+
+        .form-group.valid input,
+        .form-group.valid textarea,
+        .form-group.valid select {
+            border-color: #059669;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #D1D5DB;
+            z-index: -1;
+        }
+
+        .step:first-child::before {
+            left: 50%;
+        }
+
+        .step:last-child::before {
+            right: 50%;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            color: #111827;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: #3730A3;
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: #059669;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 13px;
+            color: #4B5563;
+            font-weight: 600;
+        }
+
+        .step.active .step-label {
+            color: #3730A3;
+            font-weight: 700;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block !important;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        .estimated-time {
+            background: rgba(255, 255, 255, 0.95);
+            border-left: 4px solid #1F2937;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        body.dark-mode .estimated-time {
+            background: #374151;
+            border-left-color: #60A5FA;
+            color: #F9FAFB;
+        }
+
+        .prefill-btn {
+            background: #D97706;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .prefill-btn:hover {
+            background: #B45309;
+        }
+
+        .field-examples {
+            font-size: 13px;
+            color: #4B5563;
+            font-style: italic;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .required-indicator {
+            color: #DC2626;
+            font-weight: 700;
+        }
+
+        .voice-input-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+            min-width: auto;
+        }
+
+        .voice-input-btn.active {
+            color: #DC2626;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .form-group.has-voice {
+            position: relative;
+        }
+
+        .form-group.has-voice textarea {
+            padding-right: 40px;
+        }
+
+        .summary-card {
+            background: #F9FAFB;
+            border: 2px solid #D1D5DB;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .summary-card {
+            background: #374151;
+            border-color: #4B5563;
+        }
+
+        .summary-section {
+            margin-bottom: 15px;
+        }
+
+        .summary-section h4 {
+            color: #3730A3;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .summary-section p {
+            color: #111827;
+            font-size: 14px;
+            margin: 3px 0;
+            font-weight: 500;
+        }
+
+        body.dark-mode .summary-section h4 {
+            color: #818CF8;
+        }
+
+        body.dark-mode .summary-section p {
+            color: #E5E7EB;
+        }
+
+        .edit-btn {
+            color: #3730A3;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        body.dark-mode .edit-btn {
+            color: #818CF8;
+        }
+
+        .floating-help {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #3730A3;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(55, 48, 163, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .floating-help:hover {
+            transform: scale(1.1);
+            background: #312E81;
+        }
+
+        .help-panel {
+            position: fixed;
+            bottom: 150px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            display: none;
+            z-index: 998;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .help-panel.show {
+            display: block;
+        }
+
+        body.dark-mode .help-panel {
+            background: #1F2937;
+            color: #F9FAFB;
+        }
+
+        .help-panel h3 {
+            margin-bottom: 15px;
+            color: #3730A3;
+            font-weight: 700;
+        }
+
+        body.dark-mode .help-panel h3 {
+            color: #818CF8;
+        }
+
+        .help-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .help-panel li {
+            padding: 8px 0;
+            border-bottom: 1px solid #D1D5DB;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        body.dark-mode .help-panel li {
+            border-bottom-color: #4B5563;
+            color: #E5E7EB;
+        }
+
+        .help-panel li strong {
+            font-weight: 700;
+        }display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: #1F2937;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6B7280;
+            min-width: auto;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .saved-forms-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .saved-form-item {
+            padding: 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .saved-form-item:hover {
+            border-color: #4F46E5;
+            background: #F9FAFB;
+        }
+
+        .saved-form-item h4 {
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+        .saved-form-item p {
+            color: #6B7280;
+            font-size: 12px;
+        }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 25px;
+            padding: 8px 12px;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 20px;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+        }
+
+        body.dark-mode .container {
+            background: #1F2937;
+            color: #F3F4F6;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #374151;
+            border-color: #4B5563;
+            color: #F3F4F6;
+        }
+
+        body.dark-mode .section-title {
+            color: #F3F4F6;
+            border-bottom-color: #4B5563;
+        }
+
+        body.dark-mode label {
+            color: #D1D5DB;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #1F2937;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .error-message {
+            color: #EF4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #EF4444;
+        }
+
+        .form-group.valid input,
+        .form-group.valid textarea,
+        .form-group.valid select {
+            border-color: #10B981;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E5E7EB;
+            z-index: -1;
+        }
+
+        .step:first-child::before {
+            left: 50%;
+        }
+
+        .step:last-child::before {
+            right: 50%;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            color: #6B7280;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: #10B981;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .step.active .step-label {
+            color: #4F46E5;
+            font-weight: 600;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block !important;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        .estimated-time {
+            background: #EEF2FF;
+            border-left: 4px solid #4F46E5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode .estimated-time {
+            background: #374151;
+            border-left-color: #7C3AED;
+        }
+
+        .prefill-btn {
+            background: #F59E0B;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .prefill-btn:hover {
+            background: #D97706;
+        }
+
+        .field-examples {
+            font-size: 12px;
+            color: #6B7280;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        .required-indicator {
+            color: #EF4444;
+            font-weight: bold;
+        }
+
+        .voice-input-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+            min-width: auto;
+        }
+
+        .voice-input-btn.active {
+            color: #EF4444;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .form-group.has-voice {
+            position: relative;
+        }
+
+        .form-group.has-voice textarea {
+            padding-right: 40px;
+        }
+
+        .summary-card {
+            background: #F9FAFB;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .summary-card {
+            background: #374151;
+            border-color: #4B5563;
+        }
+
+        .summary-section {
+            margin-bottom: 15px;
+        }
+
+        .summary-section h4 {
+            color: #4F46E5;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .summary-section p {
+            color: #374151;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+
+        body.dark-mode .summary-section p {
+            color: #D1D5DB;
+        }
+
+        .edit-btn {
+            color: #4F46E5;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .floating-help {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #4F46E5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .floating-help:hover {
+            transform: scale(1.1);
+        }
+
+        .help-panel {
+            position: fixed;
+            bottom: 150px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            display: none;
+            z-index: 998;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .help-panel.show {
+            display: block;
+        }
+
+        body.dark-mode .help-panel {
+            background: #1F2937;
+            color: #F3F4F6;
+        }
+
+        .help-panel h3 {
+            margin-bottom: 15px;
+            color: #4F46E5;
+        }
+
+        .help-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .help-panel li {
+            padding: 8px 0;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 13px;
+        }
+
+        body.dark-mode .help-panel li {
+            border-bottom-color: #4B5563;
+        }
+    </style>
+</head>
+<body>
+    <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
+
+    <div class="floating-help" id="floatingHelp">💡</div>
+    <div class="help-panel" id="helpPanel">
+        <h3>Need Help?</h3>
+        <ul>
+            <li><strong>💾 Auto-Save:</strong> Your progress is saved automatically every 2 seconds</li>
+            <li><strong>🎤 Voice Input:</strong> Click microphone icon to dictate text</li>
+            <li><strong>📋 Quick Fill:</strong> Use sample data to test the form</li>
+            <li><strong>🌙 Dark Mode:</strong> Toggle dark mode in top-right corner</li>
+            <li><strong>💾 Save Draft:</strong> Save multiple versions of your form</li>
+            <li><strong>📱 Install App:</strong> Install for offline access</li>
+            <li><strong>❓ Tooltips:</strong> Hover over "?" icons for field help</li>
+        </ul>
+    </div>
+
+    <div class="auto-save-indicator" id="autoSaveIndicator">
+        <span>💾</span>
+        <span>Auto-saved</span>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📋 Client Intake Form</h1>
+            <p>Please fill out all required fields</p>
+            <div class="estimated-time">
+                <span>⏱️</span>
+                <span><strong>Estimated time:</strong> 5-10 minutes</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <div class="install-prompt" id="installPrompt">
+                <span>📱 Install this app for offline access!</span>
+                <button class="btn-primary" id="installBtn">Install</button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Form submitted successfully!
+            </div>
+
+            <button type="button" class="prefill-btn" id="prefillBtn">🎯 Fill with Sample Data (for testing)</button>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Personal</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Project</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Services</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Review</div>
+                </div>
+            </div>
+
+            <form id="intakeForm">
+                <!-- Personal Information -->
+                <div class="form-section active" data-section="1" style="display: block;">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName">
+                            Full Name <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Enter your full legal name as it appears on official documents</span>
+                            </span>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                        <div class="field-examples">Example: John Smith</div>
+                        <div class="error-message">Please enter your full name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            Email Address <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">We'll use this email for all project communications</span>
+                            </span>
+                        </label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        <div class="field-examples">Example: john.smith@company.com</div>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            Phone Number <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Include country code if international</span>
+                            </span>
+                        </label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                        <div class="field-examples">Example: +1 (555) 123-4567</div>
+                        <div class="error-message">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">
+                            Company/Organization
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">The name of your business or organization</span>
+                            </span>
+                        </label>
+                        <input type="text" id="company" name="company" placeholder="Acme Corporation">
+                        <div class="field-examples">Example: Acme Corporation</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industry">
+                            Industry/Business Type
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">What industry or sector is your business in?</span>
+                            </span>
+                        </label>
+                        <select id="industry" name="industry">
+                            <option value="">Select your industry...</option>
+                            <option value="technology">Technology/Software</option>
+                            <option value="healthcare">Healthcare/Medical</option>
+                            <option value="retail">Retail/E-commerce</option>
+                            <option value="finance">Finance/Banking</option>
+                            <option value="education">Education/Training</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="food-beverage">Food & Beverage</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="nonprofit">Non-Profit</option>
+                            <option value="entertainment">Entertainment/Media</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="field-examples">Helps me understand your market</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">
+                            Current Website (if any)
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Your existing website URL for redesign projects, or leave blank for new sites</span>
+                            </span>
+                        </label>
+                        <input type="url" id="website" name="website" placeholder="https://www.example.com">
+                        <div class="field-examples">Example: https://www.mycompany.com</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referralSource">
+                            How did you hear about me? <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">This helps me understand what's working</span>
+                            </span>
+                        </label>
+                        <select id="referralSource" name="referralSource" required>
+                            <option value="">Select one...</option>
+                            <option value="google">Google Search</option>
+                            <option value="social-media">Social Media</option>
+                            <option value="referral">Referral from Friend/Colleague</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="portfolio">Your Portfolio Website</option>
+                            <option value="upwork">Upwork/Freelance Platform</option>
+                            <option value="previous-client">Previous Client</option>
+                            <option value="advertisement">Advertisement</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message">Please let me know how you found me</div>
+                    </div>
+                </div>
+
+                <!-- Project Details -->
+                <div class="form-section" data-section="2">
+                    <h2 class="section-title">Project Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="projectType">
+                            Project Type <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Select the type of project you need help with</span>
+                            </span>
+                        </label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">Select a type...</option>
+                            <option value="new-website">New Website</option>
+                            <option value="redesign">Website Redesign</option>
+                            <option value="web-app">Web Application</option>
+                            <option value="pwa">Progressive Web App</option>
+                            <option value="ecommerce">E-commerce</option>
+                            <option value="maintenance">Maintenance/Updates</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message">Please select a project type</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">
+                            Estimated Budget <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Your approximate budget helps us tailor the solution</span>
+                            </span>
+                        </label>
+                        <select id="budget" name="budget" required>
+                            <option value="">Select a range...</option>
+                            <option value="under-5k">Under $5,000</option>
+                            <option value="5k-10k">$5,000 - $10,000</option>
+                            <option value="10k-25k">$10,000 - $25,000</option>
+                            <option value="25k-50k">$25,000 - $50,000</option>
+                            <option value="50k-plus">$50,000+</option>
+                        </select>
+                        <div class="error-message">Please select a budget range</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">
+                            Desired Timeline <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">When do you need the project completed?</span>
+                            </span>
+                        </label>
+                        <select id="timeline" name="timeline" required>
+                            <option value="">Select timeline...</option>
+                            <option value="urgent">Urgent (1-2 weeks)</option>
+                            <option value="1-month">1 Month</option>
+                            <option value="2-3-months">2-3 Months</option>
+                            <option value="3-6-months">3-6 Months</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                        <div class="error-message">Please select a timeline</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">
+                            Preferred Start Date
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">When would you like to begin the project?</span>
+                            </span>
+                        </label>
+                        <input type="date" id="startDate" name="startDate">
+                    </div>
+                </div>
+
+                <!-- Services Required -->
+                <div class="form-section" data-section="3">
+                    <h2 class="section-title">Services Required</h2>
+                    
+                    <p style="margin-bottom: 15px; color: #111827; font-weight: 500;">Select all services you're interested in:</p>
+                    
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="design" name="services" value="design">
+                            <label for="design">UI/UX Design</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="development" name="services" value="development">
+                            <label for="development">Development</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hosting" name="services" value="hosting">
+                            <label for="hosting">Hosting & Deployment</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="seo" name="services" value="seo">
+                            <label for="seo">SEO Optimization</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="content" name="services" value="content">
+                            <label for="content">Content Creation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="maintenance" name="services" value="maintenance">
+                            <label for="maintenance">Ongoing Maintenance</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Description -->
+                <div class="form-section" data-section="4">
+                    <h2 class="section-title">Project Description</h2>
+                    
+                    <div class="form-group has-voice">
+                        <label for="description">
+                            Tell us about your project <span class="required-indicator">*</span>
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Describe your goals, target audience, and requirements. Click 🎤 to use voice input!</span>
+                            </span>
+                        </label>
+                        <textarea id="description" name="description" required placeholder="Please describe your project goals, target audience, and any specific requirements..." maxlength="1000"></textarea>
+                        <button type="button" class="voice-input-btn" data-target="description">🎤</button>
+                        <div class="character-count">
+                            <span id="descCount">0</span>/1000 characters
+                        </div>
+                        <div class="error-message">Please describe your project</div>
+                    </div>
+
+                    <div class="form-group has-voice">
+                        <label for="references">
+                            Reference Websites (Optional)
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Share links to websites you admire for design inspiration</span>
+                            </span>
+                        </label>
+                        <textarea id="references" name="references" placeholder="List any websites you like for design or functionality inspiration..." maxlength="500"></textarea>
+                        <button type="button" class="voice-input-btn" data-target="references">🎤</button>
+                        <div class="character-count">
+                            <span id="refCount">0</span>/500 characters
+                        </div>
+                        <div class="field-examples">Example: https://www.apple.com, https://www.airbnb.com</div>
+                    </div>
+
+                    <div class="form-group has-voice">
+                        <label for="additionalInfo">
+                            Additional Information
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Any other details that might help us understand your needs</span>
+                            </span>
+                        </label>
+                        <textarea id="additionalInfo" name="additionalInfo" placeholder="Any other details we should know..." maxlength="500"></textarea>
+                        <button type="button" class="voice-input-btn" data-target="additionalInfo">🎤</button>
+                        <div class="character-count">
+                            <span id="addCount">0</span>/500 characters
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label>
+                            Attachments (Optional)
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Upload any relevant documents, mockups, or brand assets</span>
+                            </span>
+                        </label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <p>📎 Drag & drop files here or click to browse</p>
+                            <p style="font-size: 12px; color: #6B7280; margin-top: 5px;">Max 5MB per file • PDF, Images, Documents</p>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif" style="display: none;">
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+
+                    <!-- Digital Signature -->
+                    <div class="form-group">
+                        <label>
+                            Digital Signature
+                            <span class="tooltip">❓
+                                <span class="tooltiptext">Sign to acknowledge the information provided is accurate</span>
+                            </span>
+                        </label>
+                        <canvas id="signaturePad" class="signature-pad" width="600" height="200"></canvas>
+                        <div class="signature-controls">
+                            <button type="button" class="btn-secondary" id="clearSignature">Clear</button>
+                            <button type="button" class="btn-secondary" id="undoSignature">Undo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Section -->
+                <div class="form-section" data-section="5">
+                    <h2 class="section-title">Review Your Information</h2>
+                    
+                    <p style="margin-bottom: 20px; color: #111827; font-weight: 500;">Please review all information before submitting. Click "Edit" to make changes.</p>
+                    
+                    <div class="summary-card" id="summaryCard">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="navigation-buttons" style="display: flex;">
+                    <button type="button" class="btn-secondary" id="prevBtn" style="display: none;">← Previous</button>
+                    <button type="button" class="btn-primary" id="nextBtn" style="display: block;">Next →</button>
+                </div>
+
+                <div class="button-group" id="finalButtons" style="display: none; margin-top: 0;">
+                    <button type="button" class="btn-secondary" id="saveForm">💾 Save Draft</button>
+                    <button type="button" class="btn-secondary" id="loadForm">📂 Load Draft</button>
+                    <button type="button" class="btn-secondary" id="exportPDF">📄 Export PDF</button>
+                    <button type="submit" class="btn-primary">📧 Send to Email</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for saved forms -->
+    <div class="modal" id="savedFormsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Load Saved Draft</h3>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div class="saved-forms-list" id="savedFormsList"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // Create manifest.json dynamically
+        const manifestData = {
+            name: "Client Intake Form",
+            short_name: "Intake Form",
+            description: "PWA Client Intake Form for collecting client information",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#ffffff",
+            theme_color: "#4F46E5",
+            orientation: "portrait",
+            icons: [
+                {
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%234F46E5' width='100' height='100'/%3E%3Ctext x='50' y='50' font-size='60' text-anchor='middle' dy='20' fill='white'%3E📋%3C/text%3E%3C/svg%3E",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                },
+                {
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%234F46E5' width='100' height='100'/%3E%3Ctext x='50' y='50' font-size='60' text-anchor='middle' dy='20' fill='white'%3E📋%3C/text%3E%3C/svg%3E",
+                    sizes: "512x512",
+                    type: "image/svg+xml"
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').href = manifestURL;
+
+        // Service Worker
+        const swCode = `
+            const CACHE_NAME = 'client-intake-v1';
+            const urlsToCache = ['/'];
+
+            self.addEventListener('install', (event) => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then((cache) => cache.addAll(urlsToCache))
+                );
+            });
+
+            self.addEventListener('fetch', (event) => {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then((response) => response || fetch(event.request))
+                );
+            });
+        `;
+
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swURL = URL.createObjectURL(swBlob);
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(swURL)
+                .then(() => console.log('Service Worker registered'))
+                .catch((err) => console.log('Service Worker registration failed:', err));
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        const installPrompt = document.getElementById('installPrompt');
+        const installBtn = document.getElementById('installBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installPrompt.classList.add('show');
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installPrompt.classList.remove('show');
+            }
+        });
+
+        // Form Functions
+        function getFormData() {
+            const form = document.getElementById('intakeForm');
+            const formData = new FormData(form);
+            const data = {};
+
+            for (let [key, value] of formData.entries()) {
+                if (key === 'services') {
+                    if (!data.services) data.services = [];
+                    data.services.push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            return data;
+        }
+
+        // Progress Bar
+        function updateProgress() {
+            const form = document.getElementById('intakeForm');
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            let filled = 0;
+
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    const checkboxes = form.querySelectorAll('input[name="services"]:checked');
+                    if (checkboxes.length > 0) filled++;
+                } else if (input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+
+            const progress = (filled / inputs.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Character Counter
+        function setupCharacterCounters() {
+            const textareas = [
+                { id: 'description', countId: 'descCount' },
+                { id: 'references', countId: 'refCount' },
+                { id: 'additionalInfo', countId: 'addCount' }
+            ];
+
+            textareas.forEach(({ id, countId }) => {
+                const textarea = document.getElementById(id);
+                const counter = document.getElementById(countId);
+                
+                textarea.addEventListener('input', () => {
+                    counter.textContent = textarea.value.length;
+                });
+            });
+        }
+
+        // Auto-save functionality
+        let autoSaveTimeout;
+        function autoSave() {
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(() => {
+                const data = getFormData();
+                const signature = canvas.toDataURL();
+                localStorage.setItem('autoSavedForm', JSON.stringify({ ...data, signature, timestamp: new Date().toISOString() }));
+                
+                const indicator = document.getElementById('autoSaveIndicator');
+                indicator.classList.add('show');
+                setTimeout(() => indicator.classList.remove('show'), 2000);
+            }, 2000);
+        }
+
+        // Digital Signature
+        const canvas = document.getElementById('signaturePad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let strokes = [];
+        let currentStroke = [];
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function startDrawing(e) {
+            isDrawing = true;
+            currentStroke = [];
+            const pos = getPosition(e);
+            currentStroke.push(pos);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getPosition(e);
+            currentStroke.push(pos);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (isDrawing && currentStroke.length > 0) {
+                strokes.push([...currentStroke]);
+            }
+            isDrawing = false;
+        }
+
+        function getPosition(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+            const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+            return { x, y };
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
+        canvas.addEventListener('touchend', stopDrawing);
+
+        document.getElementById('clearSignature').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            strokes = [];
+        });
+
+        document.getElementById('undoSignature').addEventListener('click', () => {
+            if (strokes.length > 0) {
+                strokes.pop();
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                strokes.forEach(stroke => {
+                    ctx.beginPath();
+                    ctx.moveTo(stroke[0].x, stroke[0].y);
+                    stroke.forEach(pos => ctx.lineTo(pos.x, pos.y));
+                    ctx.strokeStyle = '#000';
+                    ctx.lineWidth = 2;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                });
+            }
+        });
+
+        // File Upload
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        let uploadedFiles = [];
+
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`${file.name} is too large. Max size is 5MB.`);
+                    return;
+                }
+                uploadedFiles.push(file);
+                displayFile(file);
+            });
+        }
+
+        function displayFile(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <span>📎 ${file.name} (${(file.size / 1024).toFixed(2)} KB)</span>
+                <button type="button" onclick="removeFile('${file.name}')">Remove</button>
+            `;
+            fileList.appendChild(fileItem);
+        }
+
+        function removeFile(fileName) {
+            uploadedFiles = uploadedFiles.filter(f => f.name !== fileName);
+            const fileItems = fileList.querySelectorAll('.file-item');
+            fileItems.forEach(item => {
+                if (item.textContent.includes(fileName)) {
+                    item.remove();
+                }
+            });
+        }
+
+        // Save/Load Draft
+        document.getElementById('saveForm').addEventListener('click', () => {
+            const data = getFormData();
+            const signature = canvas.toDataURL();
+            const timestamp = new Date().toISOString();
+            const formName = data.fullName || 'Unnamed';
+
+            let savedForms = JSON.parse(localStorage.getItem('savedForms') || '[]');
+            savedForms.push({ name: formName, data, signature, timestamp });
+            localStorage.setItem('savedForms', JSON.stringify(savedForms));
+
+            alert('Draft saved successfully!');
+        });
+
+        document.getElementById('loadForm').addEventListener('click', () => {
+            const savedForms = JSON.parse(localStorage.getItem('savedForms') || '[]');
+            const modal = document.getElementById('savedFormsModal');
+            const list = document.getElementById('savedFormsList');
+
+            if (savedForms.length === 0) {
+                alert('No saved drafts found.');
+                return;
+            }
+
+            list.innerHTML = '';
+            savedForms.forEach((form, index) => {
+                const item = document.createElement('div');
+                item.className = 'saved-form-item';
+                item.innerHTML = `
+                    <h4>${form.name}</h4>
+                    <p>Saved: ${new Date(form.timestamp).toLocaleString()}</p>
+                `;
+                item.addEventListener('click', () => {
+                    loadFormData(form);
+                    modal.classList.remove('show');
+                });
+                list.appendChild(item);
+            });
+
+            modal.classList.add('show');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('savedFormsModal').classList.remove('show');
+        });
+
+        function loadFormData(form) {
+            Object.keys(form.data).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.type === 'checkbox') {
+                        element.checked = form.data[key];
+                    } else {
+                        element.value = form.data[key];
+                    }
+                }
+            });
+
+            if (form.signature) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = form.signature;
+            }
+
+            updateProgress();
+        }
+
+        // Dark Mode
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            this.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('darkModeToggle').textContent = '☀️';
+        }
+
+        // Form change listeners
+        document.getElementById('intakeForm').addEventListener('input', () => {
+            updateProgress();
+            autoSave();
+        });
+
+        setupCharacterCounters();
+        updateProgress();
+
+        // Multi-step form navigation
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function showStep(step) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active');
+            });
+            
+            // Show current section
+            const currentSection = document.querySelector(`.form-section[data-section="${step}"]`);
+            if (currentSection) {
+                currentSection.style.display = 'block';
+                currentSection.classList.add('active');
+            }
+
+            // Update step indicators
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('active', 'completed');
+            });
+            
+            for (let i = 1; i < step; i++) {
+                const stepEl = document.querySelector(`.step[data-step="${i}"]`);
+                if (stepEl) stepEl.classList.add('completed');
+            }
+            
+            const activeStep = document.querySelector(`.step[data-step="${step}"]`);
+            if (activeStep) activeStep.classList.add('active');
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const finalButtons = document.getElementById('finalButtons');
+            const navButtons = document.querySelector('.navigation-buttons');
+            
+            if (prevBtn) prevBtn.style.display = step === 1 ? 'none' : 'block';
+            if (nextBtn) nextBtn.style.display = step === totalSteps ? 'none' : 'block';
+            if (finalButtons) finalButtons.style.display = step === totalSteps ? 'flex' : 'none';
+            if (navButtons) navButtons.style.display = step === totalSteps ? 'none' : 'flex';
+
+            if (step === totalSteps) {
+                generateSummary();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (validateCurrentStep()) {
+                currentStep++;
+                if (currentStep > totalSteps) currentStep = totalSteps;
+                showStep(currentStep);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentStep--;
+            if (currentStep < 1) currentStep = 1;
+            showStep(currentStep);
+        });
+
+        // Initialize first step
+        showStep(1);
+
+        function validateCurrentStep() {
+            const currentSection = document.querySelector(`.form-section[data-section="${currentStep}"]`);
+            const requiredFields = currentSection.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const formGroup = field.closest('.form-group');
+                if (!field.value.trim()) {
+                    formGroup.classList.add('error');
+                    formGroup.querySelector('.error-message').style.display = 'block';
+                    isValid = false;
+                } else {
+                    formGroup.classList.remove('error');
+                    formGroup.classList.add('valid');
+                    formGroup.querySelector('.error-message').style.display = 'none';
+                }
+            });
+
+            return isValid;
+        }
+
+        // Real-time validation
+        document.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('blur', () => {
+                const formGroup = field.closest('.form-group');
+                if (field.hasAttribute('required')) {
+                    if (!field.value.trim()) {
+                        formGroup.classList.add('error');
+                        if (formGroup.querySelector('.error-message')) {
+                            formGroup.querySelector('.error-message').style.display = 'block';
+                        }
+                    } else {
+                        formGroup.classList.remove('error');
+                        formGroup.classList.add('valid');
+                        if (formGroup.querySelector('.error-message')) {
+                            formGroup.querySelector('.error-message').style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Generate Summary
+        function generateSummary() {
+            const data = getFormData();
+            const summaryCard = document.getElementById('summaryCard');
+            
+            let html = '<div class="summary-section"><h4>👤 Personal Information <span class="edit-btn" onclick="editStep(1)">Edit</span></h4>';
+            html += `<p><strong>Name:</strong> ${data.fullName || 'Not provided'}</p>`;
+            html += `<p><strong>Email:</strong> ${data.email || 'Not provided'}</p>`;
+            html += `<p><strong>Phone:</strong> ${data.phone || 'Not provided'}</p>`;
+            html += `<p><strong>Company:</strong> ${data.company || 'Not provided'}</p>`;
+            html += `<p><strong>Website:</strong> ${data.website || 'Not provided'}</p></div>`;
+
+            html += '<div class="summary-section"><h4>📋 Project Details <span class="edit-btn" onclick="editStep(2)">Edit</span></h4>';
+            html += `<p><strong>Type:</strong> ${data.projectType || 'Not provided'}</p>`;
+            html += `<p><strong>Budget:</strong> ${data.budget || 'Not provided'}</p>`;
+            html += `<p><strong>Timeline:</strong> ${data.timeline || 'Not provided'}</p>`;
+            html += `<p><strong>Start Date:</strong> ${data.startDate || 'Not specified'}</p></div>`;
+
+            html += '<div class="summary-section"><h4>⚙️ Services <span class="edit-btn" onclick="editStep(3)">Edit</span></h4>';
+            html += `<p>${data.services && data.services.length > 0 ? data.services.join(', ') : 'No services selected'}</p></div>`;
+
+            html += '<div class="summary-section"><h4>📝 Project Description <span class="edit-btn" onclick="editStep(4)">Edit</span></h4>';
+            html += `<p>${data.description || 'Not provided'}</p></div>`;
+
+            summaryCard.innerHTML = html;
+        }
+
+        window.editStep = function(step) {
+            currentStep = step;
+            showStep(step);
+        };
+
+        // Voice Input
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            document.querySelectorAll('.voice-input-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const textarea = document.getElementById(targetId);
+                    
+                    const recognition = new SpeechRecognition();
+                    recognition.continuous = false;
+                    recognition.interimResults = false;
+
+                    recognition.onstart = () => {
+                        btn.classList.add('active');
+                    };
+
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        textarea.value += (textarea.value ? ' ' : '') + transcript;
+                        textarea.dispatchEvent(new Event('input'));
+                    };
+
+                    recognition.onerror = () => {
+                        btn.classList.remove('active');
+                        alert('Voice recognition error. Please try again.');
+                    };
+
+                    recognition.onend = () => {
+                        btn.classList.remove('active');
+                    };
+
+                    recognition.start();
+                });
+            });
+        } else {
+            document.querySelectorAll('.voice-input-btn').forEach(btn => {
+                btn.style.display = 'none';
+            });
+        }
+
+        // Prefill with sample data
+        document.getElementById('prefillBtn').addEventListener('click', () => {
+            document.getElementById('fullName').value = 'John Smith';
+            document.getElementById('email').value = 'john.smith@example.com';
+            document.getElementById('phone').value = '+1 (555) 123-4567';
+            document.getElementById('company').value = 'Tech Innovations Inc.';
+            document.getElementById('website').value = 'https://www.techinnovations.com';
+            document.getElementById('projectType').value = 'new-website';
+            document.getElementById('budget').value = '10k-25k';
+            document.getElementById('timeline').value = '2-3-months';
+            document.getElementById('description').value = 'We need a modern, responsive website to showcase our SaaS product. Our target audience is small to medium businesses looking for productivity tools.';
+            document.getElementById('design').checked = true;
+            document.getElementById('development').checked = true;
+            
+            updateProgress();
+            alert('Sample data filled! This is for testing purposes.');
+        });
+
+        // Floating help
+        document.getElementById('floatingHelp').addEventListener('click', () => {
+            document.getElementById('helpPanel').classList.toggle('show');
+        });
+
+        // Close help panel when clicking outside
+        document.addEventListener('click', (e) => {
+            const helpPanel = document.getElementById('helpPanel');
+            const floatingHelp = document.getElementById('floatingHelp');
+            if (!helpPanel.contains(e.target) && !floatingHelp.contains(e.target)) {
+                helpPanel.classList.remove('show');
+            }
+        });
+
+        // Load auto-saved form on page load
+        window.addEventListener('load', () => {
+            const autoSaved = localStorage.getItem('autoSavedForm');
+            if (autoSaved) {
+                const confirm = window.confirm('Found an auto-saved draft. Would you like to restore it?');
+                if (confirm) {
+                    const form = JSON.parse(autoSaved);
+                    loadFormData(form);
+                }
+            }
+        });
+
+        // PDF Export
+        document.getElementById('exportPDF').addEventListener('click', () => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const data = getFormData();
+
+            let y = 20;
+            const lineHeight = 10;
+            const pageHeight = doc.internal.pageSize.height;
+
+            doc.setFontSize(18);
+            doc.text('Client Intake Form', 20, y);
+            y += 15;
+
+            doc.setFontSize(11);
+
+            const sections = [
+                { title: 'Personal Information', fields: ['fullName', 'email', 'phone', 'company', 'website'] },
+                { title: 'Project Details', fields: ['projectType', 'budget', 'timeline', 'startDate'] },
+                { title: 'Services Required', fields: ['services'] },
+                { title: 'Project Description', fields: ['description', 'references', 'additionalInfo'] }
+            ];
+
+            sections.forEach(section => {
+                if (y > pageHeight - 30) {
+                    doc.addPage();
+                    y = 20;
+                }
+
+                doc.setFont(undefined, 'bold');
+                doc.text(section.title, 20, y);
+                y += lineHeight;
+
+                doc.setFont(undefined, 'normal');
+
+                section.fields.forEach(field => {
+                    const label = document.querySelector(`label[for="${field}"]`)?.textContent || field;
+                    let value = data[field] || 'Not provided';
+
+                    if (Array.isArray(value)) {
+                        value = value.join(', ');
+                    }
+
+                    if (y > pageHeight - 20) {
+                        doc.addPage();
+                        y = 20;
+                    }
+
+                    doc.text(`${label} ${value}`, 20, y, { maxWidth: 170 });
+                    y += lineHeight + 2;
+                });
+
+                y += 5;
+            });
+
+            doc.save('client-intake-form.pdf');
+        });
+
+        // Email Send
+        document.getElementById('intakeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = getFormData();
+
+            let emailBody = 'CLIENT INTAKE FORM\n\n';
+            
+            emailBody += '=== PERSONAL INFORMATION ===\n';
+            emailBody += `Full Name: ${data.fullName || 'N/A'}\n`;
+            emailBody += `Email: ${data.email || 'N/A'}\n`;
+            emailBody += `Phone: ${data.phone || 'N/A'}\n`;
+            emailBody += `Company: ${data.company || 'N/A'}\n`;
+            emailBody += `Website: ${data.website || 'N/A'}\n\n`;
+
+            emailBody += '=== PROJECT DETAILS ===\n';
+            emailBody += `Project Type: ${data.projectType || 'N/A'}\n`;
+            emailBody += `Budget: ${data.budget || 'N/A'}\n`;
+            emailBody += `Timeline: ${data.timeline || 'N/A'}\n`;
+            emailBody += `Start Date: ${data.startDate || 'N/A'}\n\n`;
+
+            emailBody += '=== SERVICES REQUIRED ===\n';
+            emailBody += `${data.services ? data.services.join(', ') : 'None selected'}\n\n`;
+
+            emailBody += '=== PROJECT DESCRIPTION ===\n';
+            emailBody += `Description: ${data.description || 'N/A'}\n\n`;
+            emailBody += `References: ${data.references || 'N/A'}\n\n`;
+            emailBody += `Additional Info: ${data.additionalInfo || 'N/A'}\n`;
+
+            const subject = `New Client Intake Form: ${data.fullName}`;
+            const mailtoLink = `mailto:christian.t.espinosa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+            window.location.href = mailtoLink;
+
+            document.getElementById('successMessage').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
