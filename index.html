@@ -180,10 +180,24 @@
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 4px;
             letter-spacing: -0.1px;
+            min-height: 70px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        button .btn-icon {
+            font-size: 20px;
+            display: block;
+        }
+        
+        button .btn-text {
+            font-size: 13px;
+            display: block;
         }
 
         .btn-primary {
@@ -1817,6 +1831,26 @@
             document.getElementById('helpPanel').classList.toggle('show');
         });
 
+        document.getElementById('downloadFiles').addEventListener('click', () => {
+            if(uploadedFiles.length === 0){
+                alert('No files have been uploaded yet.');
+                return;
+            }
+            
+            uploadedFiles.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = file.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            alert(`✅ Downloaded ${uploadedFiles.length} file(s) successfully!`);
+        });
+
         document.addEventListener('click', (e) => {
             const helpPanel = document.getElementById('helpPanel');
             const floatingHelp = document.getElementById('floatingHelp');
@@ -2019,34 +2053,22 @@
                 uploadedFiles.forEach(file => {
                     emailBody += `• ${file.name} (${(file.size / 1024).toFixed(2)} KB)\n`;
                 });
-                emailBody += '\n⚠️ Note: Files cannot be sent via mailto link.\n';
-                emailBody += 'Please request files separately.\n\n';
+                emailBody += '\n💡 Files available - use "Download Files" button\n\n';
             }
             
             if(strokes.length > 0){
-                emailBody += '✍️ DIGITAL SIGNATURE\n';
-                emailBody += '───────────────────────────────────────\n';
-                emailBody += 'Signature captured (not viewable in email)\n';
-                emailBody += 'Please request PDF export for signature.\n\n';
+                emailBody += '✍️ DIGITAL SIGNATURE: Captured\n\n';
             }
             
             emailBody += '═══════════════════════════════════════\n';
             emailBody += `📅 Submitted: ${new Date().toLocaleString()}\n`;
             emailBody += '═══════════════════════════════════════\n\n';
-            emailBody += '💡 TIP: For best results, use "Export PDF" button\n';
-            emailBody += 'to get a complete copy with signature included.';
+            emailBody += '💡 Complete Package Available:\n';
+            emailBody += '   • PDF Export (form + signature + images)\n';
+            emailBody += '   • Download Files (all attachments)';
             
-            const subject = `🆕 Client Intake Form - ${data.fullName || 'New Client'}`;
+            const subject = `🆕 Client Intake - ${data.fullName || 'New Client'}`;
             const mailtoLink = `mailto:christian.t.espinosa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-            
-            if(emailBody.length > 1800){
-                const confirmLong = window.confirm(
-                    '⚠️ Your form is quite long and may not send properly via email.\n\n' +
-                    'Recommended: Click "Export PDF" instead for a complete copy.\n\n' +
-                    'Continue with email anyway?'
-                );
-                if(!confirmLong) return;
-            }
             
             window.location.href = mailtoLink;
             
@@ -2055,11 +2077,14 @@
                 document.getElementById('successMessage').classList.remove('show');
             }, 5000);
             
-            if(uploadedFiles.length > 0 || strokes.length > 0){
-                setTimeout(() => {
-                    alert('📧 Email opened!\n\n💡 Remember: Files and signature are NOT included in email.\nUse "Export PDF" button to get a complete document.');
-                }, 1000);
-            }
+            setTimeout(() => {
+                let message = '✅ Email draft opened!\n\n📦 COMPLETE SUBMISSION:\n';
+                message += '1. Send this email\n';
+                message += '2. Click "Export PDF" for full details\n';
+                message += '3. Click "Download Files" for attachments\n';
+                message += '4. Attach PDF and files to your email';
+                alert(message);
+            }, 500);
         });
     </script>
 </body>
